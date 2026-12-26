@@ -1,0 +1,83 @@
+diff --git a/port/linux/platform/osw_linux.cpp b/port/linux/platform/osw_linux.cpp
+index 4a1c38d..9b77212 100644
+--- a/port/linux/platform/osw_linux.cpp
++++ b/port/linux/platform/osw_linux.cpp
+@@ -37,6 +37,8 @@
+ #include "Core/controllerconfig.h"
+ #include "Core/Pad.h"
+ #include "Core/Main.h"
++#include "Core/player.h"
++#include "Animation/CutsceneMgr.h"
+ #include "FrontEnd/Frontend.h"
+ #include "FrontEnd/loadingscreen.h"
+ #include "RwStuff/MemoryMgr.h"
+@@ -409,7 +411,7 @@ extern "C" char **GetVideoModeStringArray_()
+     for (RwInt32 i = 0; i < numModes; i++) {
+         RwEngineGetVideoModeInfo(&vm, i);
+         // PC lists 4:3, 5:4 and 16:10 modes only; the port lists every full-screen mode of 640x480 and up
+-        if ((vm.flags & rwVIDEOMODEEXCLUSIVE) && vm.width >= 640 && vm.height >= 480) {
++        if ((vm.flags & rwVIDEOMODEEXCLUSIVE) && vm.width >= 480 && vm.height >= 320) {
+             char *text = (char *)CMemoryMgr::Calloc(100, 1, 0);
+             arrayOfVideomode[i] = text;
+             rwsprintf(text, "%lu X %lu X %lu", (unsigned long)vm.width, (unsigned long)vm.height,
+@@ -655,11 +657,11 @@ RwBool psSelectDevice()
+         GcurSelVM = -1;
+         for (RwInt32 i = 0; i < numModes && GcurSelVM < 0; i++) {
+             RwEngineGetVideoModeInfo(&vm, i);
+-            if (vm.width == 800 && vm.height == 600 && vm.depth == 32 && (vm.flags & rwVIDEOMODEEXCLUSIVE))
++            if (vm.width == 480 && vm.height == 320 && vm.depth == 32 && (vm.flags & rwVIDEOMODEEXCLUSIVE))
+                 GcurSelVM = i;
+         }
+         if (GcurSelVM < 0) {
+-            PortWindowMessageBox(true, "GTA: San Andreas", "Cannot find 800x600x32 video mode");
++            PortWindowMessageBox(true, "GTA: San Andreas", "Cannot find 480x320x32 video mode");
+             return FALSE;
+         }
+     }
+@@ -1383,6 +1385,8 @@ void diPadInit()
+         AllValidWinJoys.JoyStickNum[0].wProductID = HIWORD(property.dwData);
+ 
+         ControlsManager.InitDefaultControlConfigJoyPad(32);
++        FrontEndMenuManager.m_ControlMethod = CONTROL_METHOD_JOYPAD;
++        CCamera::m_bUseMouse3rdPerson = false;
+     }
+ 
+     if (PSGLOBAL(m_field24))
+@@ -1843,7 +1847,7 @@ int main(int argc, char **argv)
+                 CLoadingScreen::DoPCTitleFadeIn();
+                 CLoadingScreen::DoPCTitleFadeOut();
+                 CLoadingScreen::Shutdown(false);
+-                gGameState = GS_INIT_LOGO_MPEG;
++                gGameState = GS_INIT_ONCE; // Fluid U1: skip startup videos
+                 break;
+             case GS_INIT_LOGO_MPEG:
+                 if (!dontCreateVideoPlayer)
+@@ -1979,6 +1983,7 @@ int main(int argc, char **argv)
+ #endif
+                 if (rateTrace)
+                     TraceGameRate();
++                if(getenv("U1_TEST_START") && FindPlayerPed()) { static unsigned mark; if((mark++ % 60)==0){ CVector p=FindPlayerCoors(); fprintf(stderr,"U1 world cut=%d lock=%d joy=%d x=%.2f y=%.2f z=%.2f\n",int(CCutsceneMgr::IsCutsceneProcessing()),int(CPad::GetPad(0)->DisablePlayerControls),int(CPad::GetPad(0)->GetLeftStickY()),p.x,p.y,p.z); }}
+                 // a test pad file's "mode <n>": the menu's resolution change (Frontend_PC.cpp's), for tests of the
+                 // renderers' mode changes in play (#4719)
+                 int testMode = PortTakeTestModeRequest();
+diff --git a/port/linux/platform/window_sdl2.cpp b/port/linux/platform/window_sdl2.cpp
+index 4d3c829..22aff82 100644
+--- a/port/linux/platform/window_sdl2.cpp
++++ b/port/linux/platform/window_sdl2.cpp
+@@ -472,7 +472,7 @@ const int standardSizes[][2] = {
+ 
+ void AddMode(PortVideoMode *modes, int &count, int maxModes, int width, int height, int refreshRate)
+ {
+-    if (width < 640 || height < 480 || count >= maxModes)
++    if (width < 480 || height < 320 || count >= maxModes)
+         return;
+     for (int i = 0; i < count; i++)
+         if (modes[i].width == width && modes[i].height == height)
+@@ -509,6 +509,7 @@ int PortWindowGetVideoModes(PortVideoMode *modes, int maxModes)
+         desktop.refresh_rate = 60;
+     }
+     int total = SDL_GetNumDisplayModes(display);
++    if (desktop.w == 480 && desktop.h == 320) AddMode(modes,count,maxModes,480,320,45);
+     for (int i = 0; i < total; i++) {
+         SDL_DisplayMode mode;
+         if (SDL_GetDisplayMode(display, i, &mode) == 0)
