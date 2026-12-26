@@ -9,6 +9,8 @@ San Andreas on the same board that runs our 3D printer. We got past the opening 
 > **Hardware tested · Fluid Games integration in development**
 > We launched GTA San Andreas on a physical Snapmaker U1 with the shared portable adapter. The public kit contains the launcher, patches and packaging tools. You still need a compatible ARM64 engine, the original game data and a Fluid build with the adapter and the matching `gtasa` profile. Stock Fluid 1.0.17 lacks this integration.
 
+**[Developer kit · v0.1.0-lab](https://github.com/AlphaStudioDE/GTA-San-Andreas-Fluid-U1/releases/download/v0.1.0-lab/GTA-San-Andreas-Fluid-U1-developer-kit-r4.zip)** · [Verify the download and check compatibility](LAUNCH-CHECK.md)
+
 ## Bring your own game
 
 Use the **classic Windows PC version** of GTA San Andreas. We tested the Rockstar Games installation. The Definitive Edition uses different files. No Rockstar game files are included.
