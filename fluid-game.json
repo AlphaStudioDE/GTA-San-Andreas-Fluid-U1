@@ -21,5 +21,6 @@
     "lib/libU1present.so",
     "lib/libvorbis.so.0",
     "lib/libvorbisfile.so.3"
-  ]
+  ],
+  "audio": "shared"
 }
