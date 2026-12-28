@@ -1,0 +1,19 @@
+{
+  "bin/game": "c7b4676b7fc75f1de50a192d10e206d82f5abf2f54db34ca748055f76080e7a7",
+  "engine/gta_sa": "489d10c0dbc92ee9e6220bdfe3136da173f4e7deb1ad0b38be849248e3f21218",
+  "lib/libSDL2-2.0.so.0": "8aee59a4088be12ad1f6ac4617641a73d0d4c6076fde95041f1cc3ab49361937",
+  "lib/libU1present.so": "e73ca0e76877ba05685c0638de242e0cbf608c3416ca5404ff6f2cc91935a69b",
+  "lib/libavcodec.so.59": "883662e17197ef223622172266c049657fc4715929aa91a424ad17da4871e26f",
+  "lib/libavformat.so.59": "5b8712891812e9271732bb5ce328a9ee514c4c91d17118f5cb509e55089db6d1",
+  "lib/libavutil.so.57": "bcafa30169902de91d042e3630c718334b5b6a116fea14caad0838f63be0b048",
+  "lib/libbsd.so.0": "24f2bb08fed31a04a80f4d0d0145f4cc5f42543af07a364b1fafdd3d2dcbe137",
+  "lib/libmd.so.0": "be8d151f2f06935db812859f575ec818af7fd93eaab0ec4e7dae9e5ad7ca38bb",
+  "lib/libmpg123.so.0": "baa2f9293279475fc072cce39aed982f1d5bdd1ddedeb86ac85b10966a7db160",
+  "lib/libogg.so.0": "06cdba8cc8ba4d32cbe26d64dbff9ca5124345757ea6b1a1a62594cffc20cfd8",
+  "lib/libopenal.so.1": "c8aa3366cbcb230b4ab8f99033f6017ac14da0e05e9c1e54b5191151d40122e7",
+  "lib/libsndio.so.7": "1dc7015db86b9bf122384c7e9799d6980c02ff7ed8173bd9c5a62680bdd06e47",
+  "lib/libswresample.so.4": "3f8891d985b2f983621cf537335eb578ae477b79f145360b8b039043a17b3311",
+  "lib/libswscale.so.6": "7cbb7b049447dbdd189b6950a7d9cce10b7e11ef0ce7d405f2fc49f38f094cd3",
+  "lib/libvorbis.so.0": "7a47392715d2868d0ea2d1fe1a4e955fe3ba519da15a9b3d0c8ad3568551d72f",
+  "lib/libvorbisfile.so.3": "719c0288d8fc1b553d084be0c55ff72917f8159de438686d3701c97128128358"
+}
